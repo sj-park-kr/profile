@@ -13,3 +13,6 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://sj-park-kr.github.io/sitemap.xml
+Sitemap: https://sj-park-kr.github.io/dev-log/sitemap.xml
