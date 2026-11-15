@@ -1,0 +1,16 @@
+.film-shortcut { display: inline-block; margin-top: 1rem; font-size: 0.875rem; color: var(--gold); }
+.story-film { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding-bottom: 4rem; }
+.story-film.text-column { width: min(58rem, calc(100% - 2.5rem)); }
+.film-intro h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.4; margin: 0.8rem 0 1.5rem; }
+.film-intro .eyebrow { color: var(--gold); font-size: 0.7rem; letter-spacing: 0.16em; }
+.film-note { color: var(--secondary); font-size: 0.85rem; margin-top: 1.8rem; }
+/* 이야기 글: 영상이 재생되면 지금 장면의 문장만 진하게, 금빛 밑줄이 그어짐 (.live/.on은 script.js) */
+.film-script { margin-top: 1.25rem; font-size: 0.9rem; line-height: 1.85; color: var(--secondary); }
+.film-script span { background: linear-gradient(color-mix(in srgb, var(--sheen) 45%, transparent) 0 0) 0 88% / 0 0.35em no-repeat; }
+.film-script.live span { opacity: 0.45; }
+.film-script.live span.on { opacity: 1; color: var(--ink); background-size: 100% 0.35em; }
+@media (prefers-reduced-motion: no-preference) {
+  .film-script span { transition: opacity 0.5s, color 0.5s, background-size 1s var(--ease); }
+}
+.film-player { display: block; width: 100%; max-width: 360px; max-height: 80vh; aspect-ratio: 9 / 16; margin-inline: auto; border-radius: 1.4rem; background: #000; box-shadow: 0 24px 70px -24px #30241655; }
+@media (max-width: 40rem) { .story-film { grid-template-columns: 1fr; gap: 1.5rem; } .film-intro { text-align: center; } .film-script { text-align: left; } }

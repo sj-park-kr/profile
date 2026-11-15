@@ -21,6 +21,61 @@ addEventListener('pointermove', e => {
   clearTimeout(stopTimer);
   stopTimer = setTimeout(() => buddy.classList.remove('moving'), 160);
 });
+// 마우스를 빠르게 움직이면 커서 자리에서 코드 조각이 쏟아짐. 천천히 읽을 땐 안 나오고, 동작 줄이기면 끔
+// 한 줄 = "종류|글자|종류|글자…". 종류별 색은 style.css의 .spill (k 선언, m 흐름, f 함수, t 타입, s 문자열, n 숫자, c 주석, p 기본)
+const bits = [
+  'k|def |f|main|p|():', 'k|class |t|Engineer|p|:', 'k|SELECT |p|* |k|FROM |p|logs;', 'k|import |p|pandas |k|as |p|pd',
+  'k|async def |f|ingest|p|(batch):', 'p|@app.|f|get|p|(|s|"/health"|p|)', 'm|return |p|{|s|"ok"|p|: |k|True|p|}',
+  'k|const |p|x = |n|42|p|;', 'k|interface |t|Props |p|{ }', 'k|const |p|[n, set] = |f|useState|p|(|n|0|p|)',
+  'c|// TODO: refactor', 'c|# 2015 금메달', 't|Console|p|.|f|WriteLine|p|(|s|"hi"|p|);', 't|std|p|::|f|cout |p|<< |s|"ok"|p|;',
+  'p|kubectl |f|apply |p|-f deploy.yaml', 'k|FROM |s|python:3.12-slim', 'p|spark.read.|f|parquet|p|(path)',
+  'p|producer.|f|send|p|(|s|"events"|p|)', 'p|redis.|f|set|p|(|s|"k"|p|, |n|1|p|)', 'p|db.users.|f|find|p|({})',
+  'k|CREATE TABLE |t|iceberg|p|.orders', 'p|@workflow.|f|defn', 'm|for |p|i |m|in |f|range|p|(|n|10|p|):',
+  'm|if |k|not |p|ok:', 'm|except |t|Exception|p|:', 'k|WITH |p|cte |k|AS |p|(', 'p|helm |f|install |p|app',
+  'p|git |f|commit |p|-m |s|"ship it"', 'n|200 |t|OK', 'k|let |p|done = |k|true|p|;', 'n|0x1F', 'm|await |f|fetch|p|(url)',
+  'p|{ }', 'p|</>', 'p|=>', 'p|&&', 'n|3.14',
+];
+const quietMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let last = null, spills = 0;
+addEventListener('pointermove', e => {
+  if (!cursorPointer.matches || quietMotion.matches || e.pointerType === 'touch') return;
+  const now = performance.now();
+  if (!last) { last = { x: e.clientX, y: e.clientY, t: now }; return; }
+  const dist = Math.hypot(e.clientX - last.x, e.clientY - last.y);
+  if (dist < 60) return; // 60px 움직일 때마다 한 번만 판단
+  const fast = dist / Math.max(1, now - last.t) > 2.2; // px/ms. 낮추면 더 자주, 높이면 더 세게 휘둘러야 나옴
+  last = { x: e.clientX, y: e.clientY, t: now };
+  if (!fast || spills >= 8) return; // 화면에 너무 많이 쌓이지 않게 제한
+  // 한 줄로 같이 나타났다가, 잠깐 멈춘 뒤 단어(·기호)마다 제각각 떨어짐
+  const el = document.createElement('span');
+  el.className = 'spill';
+  el.setAttribute('aria-hidden', 'true');
+  el.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+  const words = [];
+  const parts = bits[Math.floor(Math.random() * bits.length)].split('|');
+  for (let i = 0; i < parts.length; i += 2) {
+    for (const w of parts[i + 1].split(/( +)/)) {
+      if (!w) continue;
+      if (w.trim() === '') { el.append(w); continue; } // 띄어쓰기는 그대로 둠
+      const word = document.createElement('span');
+      word.className = parts[i];
+      word.textContent = w;
+      el.append(word);
+      words.push(word);
+    }
+  }
+  document.body.append(el);
+  spills++;
+  Promise.all(words.map(word => {
+    const dx = (Math.random() - 0.5) * 120, dy = 70 + Math.random() * 110, r = (Math.random() - 0.5) * 140;
+    return word.animate([
+      { transform: 'scale(0.6)', opacity: 0 },
+      { transform: 'none', opacity: 1, offset: 0.12 },
+      { transform: 'none', opacity: 1, offset: 0.3, easing: 'cubic-bezier(0.4, 0, 1, 1)' }, // 여기까지 같이 멈춰 있음
+      { transform: `translate(${dx}px, ${dy}px) rotate(${r}deg)`, opacity: 0 },
+    ], { duration: 1300 + Math.random() * 500, fill: 'forwards' }).finished; // 끝나도 원래 자리로 돌아오지 않게
+  })).finally(() => { el.remove(); spills--; });
+});
 const hideBuddy = () => { buddy.style.visibility = 'hidden'; };
 document.addEventListener('pointerleave', hideBuddy);
 addEventListener('blur', hideBuddy);
@@ -64,3 +119,18 @@ document.querySelectorAll('.intro img, .spread img').forEach(img => {
   img.draggable = false;
   img.addEventListener('contextmenu', e => e.preventDefault());
 });
+
+// 영상 재생 위치에 맞춰 이야기 글의 그 문장을 강조 (영어 페이지엔 영상이 없음)
+const film = document.querySelector('.film-player');
+const script = document.querySelector('.film-script');
+if (film && script) {
+  const lines = [...script.querySelectorAll('[data-t]')];
+  const sync = () => {
+    const now = lines.findLast(l => film.currentTime >= +l.dataset.t);
+    lines.forEach(l => l.classList.toggle('on', l === now));
+  };
+  film.addEventListener('timeupdate', sync);
+  film.addEventListener('seeked', sync);
+  film.addEventListener('play', () => script.classList.add('live'));
+  film.addEventListener('ended', () => script.classList.remove('live')); // 다 보면 글 전체를 다시 또렷하게
+}

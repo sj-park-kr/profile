@@ -52,6 +52,19 @@ body {
   display: none; visibility: hidden; width: 3.1rem; pointer-events: none;
 }
 .buddy svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgb(16 20 31 / 0.3)); }
+/* 마우스를 빠르게 움직이면 커서 자리에서 떨어지는 코드 조각 (script.js) */
+.spill {
+  position: fixed; z-index: 9998; left: 0; top: 0; pointer-events: none; white-space: pre;
+  font: 600 0.8rem/1 ui-monospace, "SF Mono", Consolas, "Cascadia Code", monospace; color: var(--ink);
+}
+.spill > span { display: inline-block; } /* 단어마다 따로 움직이려면 필요 */
+/* IDE처럼 종류별 색: 밝은 화면은 VS Code Light+, 어두운 화면은 Dark+ 계열 */
+.spill .k { color: #0000ff; } .spill .m { color: #af00db; } .spill .f { color: #795e26; } .spill .t { color: #267f99; }
+.spill .s { color: #a31515; } .spill .n { color: #098658; } .spill .c { color: #008000; font-style: italic; }
+@media (prefers-color-scheme: dark) {
+  .spill .k { color: #569cd6; } .spill .m { color: #c586c0; } .spill .f { color: #dcdcaa; } .spill .t { color: #4ec9b0; }
+  .spill .s { color: #ce9178; } .spill .n { color: #b5cea8; } .spill .c { color: #6a9955; }
+}
 @media (max-width: 60rem) { .code-bg { display: none; } }
 @media (hover: hover) and (pointer: fine) {
   html, html a, html summary, html button { cursor: none; }
