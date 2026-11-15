@@ -160,7 +160,8 @@ nav { display: flex; flex-wrap: wrap; gap: 0.25rem; font-size: 0.875rem; margin-
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.25s var(--ease);
 }
 .links a svg { width: 1.1em; height: 1.1em; margin-right: 0.5rem; flex-shrink: 0; }
-.links a:hover { background: var(--ink); color: var(--bg); }
+.links button { border: 0; font-family: inherit; color: inherit; }
+.links a:hover, .links button:hover { background: var(--ink); color: var(--bg); }
 .links a:active { transform: scale(0.96); }
 .intro .links a:first-child, #contact .links a:first-child { background: var(--ink); color: var(--bg); }
 .intro .links a:first-child:hover, #contact .links a:first-child:hover { background: color-mix(in srgb, var(--ink) 82%, var(--bg)); }
@@ -360,4 +361,14 @@ footer { border-top: 1px solid var(--line); padding: 1.5rem 0 3rem; margin-top: 
     .year-row > time { animation: focus-year linear both; animation-timeline: view(); animation-range: cover 15% cover 85%; }
     @keyframes focus-year { 0%, 100% { color: var(--secondary); } 50% { color: var(--ink); } }
   }
+}
+.now-lead { margin: -1.25rem 0 2rem; color: var(--secondary); }
+/* 인쇄·PDF: 장식과 메뉴·영상을 빼고 내용만. 라이트 테마와 접힌 목록 펼치기는 script.js의 beforeprint */
+@media print {
+  .code-bg, .buddy, .spill, .site-header, .skip-link, .scroll-cue, .film-shortcut, .story-film, .print-btn { display: none !important; }
+  *, *::before, *::after, ::details-content { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  details::details-content { block-size: auto !important; opacity: 1 !important; }
+  .now-card, .role-card, .credential-group, .works li, .press li, .year-row, figure { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
 }

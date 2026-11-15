@@ -28,6 +28,21 @@ themeBtn.addEventListener('click', () => {
 });
 showTheme();
 
+// 인쇄·PDF: 잉크를 아끼고 읽기 쉽게 라이트로, 접힌 목록은 펼쳐서 찍고 끝나면 되돌림
+let printRestore;
+addEventListener('beforeprint', () => {
+  const theme = root.dataset.theme;
+  const closed = [...document.querySelectorAll('details:not([open])')];
+  closed.forEach(d => { d.open = true; });
+  root.dataset.theme = 'light';
+  printRestore = () => {
+    closed.forEach(d => { d.open = false; });
+    if (theme) root.dataset.theme = theme; else delete root.dataset.theme;
+  };
+});
+addEventListener('afterprint', () => printRestore?.());
+document.querySelector('.print-btn').addEventListener('click', () => print());
+
 // 든 손의 검지 끝(SVG 기준 7.5%, 40.2%)을 실제 클릭 지점에 맞춤
 const cursorPointer = matchMedia('(hover: hover) and (pointer: fine)');
 addEventListener('pointermove', e => {
