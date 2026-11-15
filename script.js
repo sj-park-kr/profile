@@ -11,6 +11,23 @@ const onScroll = () => {
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
+// 테마 버튼: 시스템 → 라이트 → 다크 순서로 바뀜. 고른 값은 이 브라우저에만 저장
+const themeBtn = document.querySelector('.theme-toggle');
+const themes = ['', 'light', 'dark'];
+const themeNames = root.lang === 'en' ? ['System', 'Light', 'Dark'] : ['시스템', '라이트', '다크'];
+const showTheme = () => {
+  const name = themeNames[themes.indexOf(root.dataset.theme || '')];
+  themeBtn.textContent = '◐ ' + name;
+  themeBtn.setAttribute('aria-label', (root.lang === 'en' ? 'Theme: ' : '테마: ') + name);
+};
+themeBtn.addEventListener('click', () => {
+  const next = themes[(themes.indexOf(root.dataset.theme || '') + 1) % themes.length];
+  if (next) root.dataset.theme = next; else delete root.dataset.theme;
+  try { next ? localStorage.setItem('theme', next) : localStorage.removeItem('theme'); } catch {}
+  showTheme();
+});
+showTheme();
+
 // 든 손의 검지 끝(SVG 기준 7.5%, 40.2%)을 실제 클릭 지점에 맞춤
 const cursorPointer = matchMedia('(hover: hover) and (pointer: fine)');
 addEventListener('pointermove', e => {

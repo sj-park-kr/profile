@@ -10,8 +10,9 @@
   --grid: rgb(27 36 64 / 0.11);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* 다크: 시스템이 다크인데 라이트를 고르지 않았을 때, 또는 다크를 골랐을 때 (헤더 테마 버튼, script.js) */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #10141f;
     --ink: #e9ecf2;
@@ -22,6 +23,17 @@
     --card: #1a2030;
     --grid: rgb(233 236 242 / 0.085);
   }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10141f;
+  --ink: #e9ecf2;
+  --secondary: #a3abbd;
+  --line: #262c3b;
+  --gold: #e3b341;
+  --sheen: #fff1c4;
+  --card: #1a2030;
+  --grid: rgb(233 236 242 / 0.085);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -62,9 +74,11 @@ body {
 .spill .k { color: #0000ff; } .spill .m { color: #af00db; } .spill .f { color: #795e26; } .spill .t { color: #267f99; }
 .spill .s { color: #a31515; } .spill .n { color: #098658; } .spill .c { color: #008000; font-style: italic; }
 @media (prefers-color-scheme: dark) {
-  .spill .k { color: #569cd6; } .spill .m { color: #c586c0; } .spill .f { color: #dcdcaa; } .spill .t { color: #4ec9b0; }
-  .spill .s { color: #ce9178; } .spill .n { color: #b5cea8; } .spill .c { color: #6a9955; }
+  :root:not([data-theme="light"]) .spill .k { color: #569cd6; } :root:not([data-theme="light"]) .spill .m { color: #c586c0; } :root:not([data-theme="light"]) .spill .f { color: #dcdcaa; } :root:not([data-theme="light"]) .spill .t { color: #4ec9b0; }
+  :root:not([data-theme="light"]) .spill .s { color: #ce9178; } :root:not([data-theme="light"]) .spill .n { color: #b5cea8; } :root:not([data-theme="light"]) .spill .c { color: #6a9955; }
 }
+[data-theme="dark"] .spill .k { color: #569cd6; } [data-theme="dark"] .spill .m { color: #c586c0; } [data-theme="dark"] .spill .f { color: #dcdcaa; } [data-theme="dark"] .spill .t { color: #4ec9b0; }
+[data-theme="dark"] .spill .s { color: #ce9178; } [data-theme="dark"] .spill .n { color: #b5cea8; } [data-theme="dark"] .spill .c { color: #6a9955; }
 @media (max-width: 60rem) { .code-bg { display: none; } }
 @media (hover: hover) and (pointer: fine) {
   html, html a, html summary, html button { cursor: none; }
@@ -109,6 +123,8 @@ strong { font-weight: 600; }
 .site-header nav a { padding: 0.35rem 0.75rem; border-radius: 999px; color: var(--secondary); transition: color 0.3s, background-color 0.3s var(--ease); }
 .site-header nav a:hover { color: var(--ink); }
 .site-header nav a[aria-current] { color: var(--ink); background: var(--card); }
+.theme-toggle { flex-shrink: 0; padding: 0.35rem 0.75rem; border: 0; border-radius: 999px; background: none; font: inherit; color: var(--secondary); white-space: nowrap; transition: color 0.3s; }
+.theme-toggle:hover { color: var(--ink); }
 nav { display: flex; flex-wrap: wrap; gap: 0.25rem; font-size: 0.875rem; margin-right: -0.75rem; }
 .intro {
   position: relative;
