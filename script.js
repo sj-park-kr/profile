@@ -41,7 +41,6 @@ addEventListener('beforeprint', () => {
   };
 });
 addEventListener('afterprint', () => printRestore?.());
-document.querySelector('.print-btn').addEventListener('click', () => print());
 
 // 든 손의 검지 끝(SVG 기준 7.5%, 40.2%)을 실제 클릭 지점에 맞춤
 const cursorPointer = matchMedia('(hover: hover) and (pointer: fine)');
@@ -156,6 +155,7 @@ document.querySelectorAll('.intro img, .spread img').forEach(img => {
 const film = document.querySelector('.film-player');
 const script = document.querySelector('.film-script');
 if (film && script) {
+  document.querySelector('.film-shortcut')?.addEventListener('click', () => film.play());
   const lines = [...script.querySelectorAll('[data-t]')];
   const sync = () => {
     const now = lines.findLast(l => film.currentTime >= +l.dataset.t);
