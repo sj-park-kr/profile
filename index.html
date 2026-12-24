@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>박성제 | 국제기능올림픽 금메달리스트, 백엔드 개발자</title>
   <meta name="description" content="메카트로닉스로 2015 국제기능올림픽 금메달을 딴 뒤 후배를 가르치고 대회를 심사해 왔고, 지금은 삼성전자에서 백엔드 개발을 하는 박성제의 이야기.">
@@ -23,12 +24,12 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#10141f" media="(prefers-color-scheme: dark)">
   <!-- 고른 테마를 그리기 전에 적용해 깜빡임을 막음 (버튼은 script.js) -->
-  <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <script src="page.js"></script>
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="story-film.css">
   <script type="application/ld+json">
@@ -54,10 +55,10 @@
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div class="code-bg" aria-hidden="true">
-    <span style="--l:6%;--t:16%;--s:1.15rem;--d:11s;--x:40px;--y:-24px;--r:-4deg">def main():</span>
-    <span style="--l:76%;--t:11%;--s:1.15rem;--d:8s;--x:-30px;--y:26px;--r:4deg">class Engineer:</span>
-    <span style="--l:78%;--t:68%;--s:1rem;--d:9s;--x:-24px;--y:-30px;--r:-5deg">SELECT * FROM logs;</span>
-    <span style="--l:4%;--t:84%;--s:0.95rem;--d:10s;--x:30px;--y:-26px;--r:3deg">if [ -f .env ]; then</span>
+    <span>def main():</span>
+    <span>class Engineer:</span>
+    <span>SELECT * FROM logs;</span>
+    <span>if [ -f .env ]; then</span>
   </div>
   <div class="buddy" aria-hidden="true">
     <svg viewBox="-8 0 72 86">
@@ -121,7 +122,7 @@
           <a href="https://github.com/sj-park-kr"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
           <a href="https://sj-park-kr.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>기술 블로그</a>
         </div>
-        <a class="film-shortcut" href="#story-film" onclick="document.querySelector('.film-player').play()">▶ 30초로 보는 나의 이야기</a>
+        <a class="film-shortcut" href="#story-film">▶ 30초로 보는 나의 이야기</a>
       </div>
       <a class="scroll-cue" href="#now"><span class="sr-only">지금 하는 개발로 내려가기</span></a>
     </section>
@@ -382,8 +383,8 @@
           <li><time datetime="2020-12-03">2020.12.03</time><span class="outlet">다솜씨 (영상)</span><a href="https://www.youtube.com/watch?v=yZoQxLY8s74">스타기술인과 기특한 기자단이 함께한 토크콘서트</a></li>
           <li><time datetime="2015-10-29">2015.10.29</time><span class="outlet">내일신문</span><a href="https://www.naeil.com/news/read/171156">기능인력 양성으로 제조업 경쟁력 높인다</a></li>
           <li><time datetime="2015-10-14">2015.10.14</time><span class="outlet">삼성뉴스룸</span><a href="https://news.samsung.com/kr/%EB%8C%80%ED%95%99%EC%83%9D-%EA%B8%B0%EC%9E%90%EB%8B%A8-%EA%B8%B0%EB%8A%A5%EC%9D%B8%EC%9D%98-%EA%BF%88%EC%9D%B4-%EC%BB%A4%EA%B0%80%EB%8A%94-%EC%9A%94%EB%9E%8C-%EC%A0%9C-50%ED%9A%8C-%EC%A0%84">기능인의 꿈이 커가는 요람, 제50회 전국기능경기대회 현장을 가다</a></li>
-          <li><time datetime="2015-09-23">2015.09.23</time><span class="outlet">경남매일</span><a href="http://www.gnmaeil.com/news/articleView.html?idxno=291663">창원기계공고, 국제기능올림픽 제패 기념석 제막식</a></li>
-          <li><time datetime="2015-09-15">2015.09.15</time><span class="outlet">경남매일</span><a href="http://www.gnmaeil.com/news/articleView.html?idxno=290875">삼성전자, 창원기계공고에 지원금 전달</a></li>
+          <li><time datetime="2015-09-23">2015.09.23</time><span class="outlet">경남매일</span><a href="https://www.gnmaeil.com/news/articleView.html?idxno=291663">창원기계공고, 국제기능올림픽 제패 기념석 제막식</a></li>
+          <li><time datetime="2015-09-15">2015.09.15</time><span class="outlet">경남매일</span><a href="https://www.gnmaeil.com/news/articleView.html?idxno=290875">삼성전자, 창원기계공고에 지원금 전달</a></li>
           <li><time datetime="2015-09-05">2015.09.05</time><span class="outlet">교육연합신문</span><a href="https://www.eduyonhap.com/m/page/view.php?no=19464">창원기계공고, 2015 세계기능올림픽 ‘메카트로닉스 제패’</a></li>
           <li><time datetime="2015-09-04">2015.09.04</time><span class="outlet">삼성뉴스룸</span><a href="https://news.samsung.com/kr/%EA%B5%AD%EC%A0%9C%EA%B8%B0%EB%8A%A5%EC%98%AC%EB%A6%BC%ED%94%BD%EC%97%90%EC%84%9C-%ED%95%9C%EA%B5%AD%EC%9D%84-%EB%B9%9B%EB%82%B8-%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EC%84%A0%EC%88%98%EB%8B%A8-3">국제기능올림픽에서 한국을 빛낸 삼성전자 선수단 3인을 만나다</a></li>
           <li><time datetime="2015-08-18">2015.08.18</time><span class="outlet">뉴시스</span><a href="https://www.newsis.com/ar_detail/view.html?ar_id=NISX20150818_0010230824&amp;cID=10812&amp;pID=10800">경남 기능인, 브라질 국제기능올림픽에서 메달 4개 획득</a></li>

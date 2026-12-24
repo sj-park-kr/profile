@@ -57,6 +57,10 @@ body {
   font: 500 var(--s, 1rem)/1 ui-monospace, "SF Mono", Consolas, "Cascadia Code", monospace;
   color: var(--grid);
 }
+.code-bg span:nth-child(1) { --l:6%; --t:16%; --s:1.15rem; --d:11s; --x:40px; --y:-24px; --r:-4deg; }
+.code-bg span:nth-child(2) { --l:76%; --t:11%; --s:1.15rem; --d:8s; --x:-30px; --y:26px; --r:4deg; }
+.code-bg span:nth-child(3) { --l:78%; --t:68%; --s:1rem; --d:9s; --x:-24px; --y:-30px; --r:-5deg; }
+.code-bg span:nth-child(4) { --l:4%; --t:84%; --s:0.95rem; --d:10s; --x:30px; --y:-26px; --r:3deg; }
 .code-bg .face { color: color-mix(in srgb, var(--gold) 30%, transparent); }
 /* 클릭을 가리지 않도록 캐릭터는 포인터를 통과시킴 */
 .buddy {
